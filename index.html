@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#070b14">
+<title>DarkTool — Video Translation & Editing</title>
+<style>
+:root{--bg:#070b14;--panel:#0e1626;--panel2:#111d31;--line:#1d2b43;--text:#eef5ff;--muted:#91a2bb;--blue:#259cff;--cyan:#21d4fd;--green:#38d996;--amber:#ffbe55;--red:#ff6b7a;--radius:18px}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 80% 0%,#102b4b 0,transparent 30%),var(--bg);color:var(--text);font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif}button,input,textarea,select{font:inherit}button{cursor:pointer}.hidden{display:none!important}
+.auth-wrap{min-height:100vh;display:grid;place-items:center;padding:22px}.auth-card{width:min(440px,100%);background:#0e1626;border:1px solid var(--line);border-radius:24px;padding:30px;box-shadow:0 25px 90px #0008}.logo{display:flex;align-items:center;gap:12px;font-weight:900;font-size:22px;letter-spacing:.4px}.logo-mark{width:42px;height:42px;border-radius:13px;background:linear-gradient(135deg,var(--blue),var(--cyan));display:grid;place-items:center;color:#001321;font-size:23px}.muted{color:var(--muted)}.auth-card h1{font-size:26px;margin:24px 0 6px}.field{display:grid;gap:7px;margin:14px 0}.field label{font-size:13px;color:#c8d6e9}.field input,.field textarea,.field select{width:100%;border:1px solid #2a3b56;border-radius:12px;background:#08111f;color:white;padding:12px 14px;outline:none;min-width:0}.field input:focus,.field textarea:focus,.field select:focus{border-color:var(--cyan);box-shadow:0 0 0 3px #21d4fd20}.field input{font-size:15px;color:#fff;-webkit-text-fill-color:#fff;caret-color:var(--cyan);opacity:1}.primary,.secondary,.danger,.warn{border:0;border-radius:12px;padding:11px 15px;font-weight:800}.primary{background:linear-gradient(100deg,var(--blue),var(--cyan));color:#001321}.secondary{background:#17263c;color:#dceaff;border:1px solid #2a3d58}.danger{background:#3a1d2b;color:#ffb5c0;border:1px solid #6b2d44}.warn{background:#3b2f16;color:#ffd88a;border:1px solid #755921}.sm{padding:7px 11px;font-size:12px;border-radius:9px}.full{width:100%}.switch{margin-top:18px;text-align:center;font-size:14px}.link{color:var(--cyan);font-weight:700;cursor:pointer}.notice{font-size:12px;line-height:1.6;color:#8fa3be;margin-top:14px}
+.app{min-height:100vh;display:grid;grid-template-columns:260px 1fr}.sidebar{background:#09111e;border-right:1px solid var(--line);padding:22px 16px;position:sticky;top:0;height:100vh;overflow:auto}.brand-sub{font-size:11px;color:var(--muted);margin:6px 0 26px 54px}.nav-label{font-size:10px;letter-spacing:1.5px;color:#637894;margin:22px 10px 9px}.nav{width:100%;display:flex;align-items:center;gap:12px;padding:12px;border:0;background:transparent;color:#9db0c9;border-radius:12px;text-align:left;margin:3px 0}.nav:hover,.nav.active{background:#14243a;color:#fff}.nav.active{box-shadow:inset 3px 0 var(--cyan)}.nav span:first-child{width:22px;text-align:center}.side-bottom{margin-top:25px;padding:14px;background:#101d30;border:1px solid var(--line);border-radius:14px;font-size:12px;line-height:1.6}
+main{min-width:0;padding:28px clamp(16px,3vw,42px) 50px}.topbar{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-bottom:20px}.eyebrow{color:var(--cyan);font-size:11px;font-weight:800;letter-spacing:1.8px}.topbar h1{margin:5px 0;font-size:clamp(24px,3vw,34px)}.user-chip{display:flex;align-items:center;gap:10px;background:#101c2d;border:1px solid var(--line);border-radius:30px;padding:7px 12px;font-size:13px}.avatar{width:30px;height:30px;border-radius:50%;background:linear-gradient(135deg,var(--blue),var(--cyan));display:grid;place-items:center;color:#001321;font-weight:900}
+.banner{background:linear-gradient(90deg,#122d4a,#19233c);border:1px solid #2c5b82;color:#d8f1ff;padding:12px 16px;border-radius:14px;margin-bottom:20px;display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:13px}
+.hero{padding:28px;border-radius:22px;background:linear-gradient(115deg,#102b4a,#102035 65%,#102b3a);border:1px solid #244a70;position:relative;overflow:hidden}.hero:after{content:"";position:absolute;width:230px;height:230px;border:1px solid #4aaeff30;border-radius:50%;right:-65px;top:-95px;box-shadow:0 0 0 25px #4aaeff0a,0 0 0 55px #4aaeff08}.hero h2{font-size:clamp(22px,3vw,32px);margin:8px 0}.hero p{max-width:650px;color:#b5c9df;line-height:1.7}.hero .primary{margin-top:10px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:18px 0 26px}.stat,.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:18px}.stat small{color:var(--muted)}.stat strong{display:block;font-size:25px;margin-top:8px}.section-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:25px 0 13px;flex-wrap:wrap}.section-head h2{font-size:18px;margin:0}.tools-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.tool-card{background:linear-gradient(145deg,#111e31,#0c1422);border:1px solid var(--line);border-radius:16px;padding:18px;min-height:150px;cursor:pointer;transition:.2s}.tool-card:hover{transform:translateY(-3px);border-color:#258dcc}.tool-card.locked{opacity:.52}.tool-icon{font-size:24px}.tool-card h3{font-size:15px;margin:12px 0 6px}.tool-card p{font-size:12px;color:var(--muted);line-height:1.5;margin:0}
+.page{display:none}.page.active{display:block}.workspace{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(260px,.85fr);gap:16px}.card h3{margin:0 0 14px}.drop{border:1px dashed #3c648b;border-radius:15px;padding:24px;text-align:center;background:#0a1422;color:var(--muted)}.drop input{max-width:100%;margin-top:12px}.preview{width:100%;max-height:330px;background:#03070c;border-radius:13px;margin-top:12px}.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:12px}.actions button{font-size:13px}.result{background:#091321;border:1px solid var(--line);padding:13px;border-radius:12px;color:#c9d9ed;min-height:55px;white-space:pre-wrap;line-height:1.6}.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}.range{width:100%;accent-color:var(--cyan)}.download-note{font-size:12px;color:#9fb2cb;line-height:1.7}.badge{display:inline-block;border:1px solid #27506f;color:#80d9ff;background:#102b40;padding:4px 9px;border-radius:30px;font-size:11px}.badge.admin{border-color:#2d7a5e;color:#7ef5c3;background:#0f3326}.badge.warn{border-color:#7d5f24;color:#ffd98a;background:#332710}.badge.red{border-color:#7a3444;color:#ff9aa6;background:#381822}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}.tab{padding:9px 14px;border-radius:11px;background:#101c2e;border:1px solid var(--line);color:#a7b8d0;font-weight:700;font-size:13px}.tab.active{background:#17314f;border-color:var(--cyan);color:#fff}
+.table-wrap{overflow:auto;border:1px solid var(--line);border-radius:14px}table{width:100%;border-collapse:collapse;font-size:13px}th,td{padding:11px 12px;border-bottom:1px solid #162337;text-align:left;white-space:nowrap}th{background:#0b1526;color:#9eb3cf;font-size:12px}tr:last-child td{border-bottom:0}
+.toggle-row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:#0a1423;margin-bottom:10px}
+.logs{max-height:360px;overflow:auto;display:grid;gap:8px}.log-item{padding:10px 12px;border-radius:11px;background:#091321;border:1px solid #18273d;font-size:12px;display:flex;justify-content:space-between;gap:12px}
+footer{margin-top:30px;border-top:1px solid var(--line);padding-top:18px;color:#7186a2;font-size:12px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+@media(max-width:980px){.app{grid-template-columns:78px 1fr}.sidebar{padding:18px 10px}.logo-text,.brand-sub,.nav-label,.nav .nav-text,.side-bottom{display:none}.logo{justify-content:center}.nav{justify-content:center;padding:13px 5px}.nav span:first-child{width:auto;font-size:19px}.tools-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.stats{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:650px){.app{display:block}.sidebar{height:auto;position:sticky;z-index:5;top:0;display:flex;align-items:center;gap:7px;padding:8px 10px;overflow-x:auto;border-right:0;border-bottom:1px solid var(--line)}.logo{flex:0 0 auto}.logo-mark{width:36px;height:36px}.nav{flex:0 0 43px;width:43px;margin:0}.nav span:first-child{font-size:17px}main{padding:18px 13px 35px}.topbar{margin-bottom:18px}.user-chip .user-email{display:none}.hero{padding:21px}.tools-grid{grid-template-columns:1fr 1fr;gap:9px}.tool-card{padding:13px;min-height:140px}.tool-card h3{font-size:13px}.tool-card p{font-size:11px}.stats{gap:9px}.stat{padding:13px}.stat strong{font-size:21px}.workspace{grid-template-columns:1fr}.two{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<section id="authScreen" class="auth-wrap">
+ <div class="auth-card">
+  <div class="logo"><div class="logo-mark">D</div><span>DARKTOOL</span></div>
+  <div id="registerPanel">
+   <h1>Create your account</h1><p class="muted">បង្កើតគណនីសាកល្បង ដើម្បីបើក Dashboard</p>
+   <form id="registerForm">
+    <div class="field"><label for="regName">Full Name</label><input id="regName" type="text" placeholder="បញ្ចូលឈ្មោះ" autocomplete="name" required></div>
+    <div class="field"><label for="regEmail">Email</label><input id="regEmail" type="email" placeholder="name@example.com" autocomplete="email" required></div>
+    <div class="field"><label for="regPass">Password</label><input id="regPass" type="password" placeholder="យ៉ាងតិច 6 តួអក្សរ" minlength="6" autocomplete="new-password" required></div>
+    <button class="primary full" type="submit">Create Account →</button>
+   </form>
+   <div class="switch">មានគណនីរួចហើយ? <span class="link" id="showLogin">Login</span></div>
+  </div>
+  <div id="loginPanel" class="hidden">
+   <h1>Welcome back</h1><p class="muted">ចូលគណនីសាកល្បងរបស់អ្នក</p>
+   <form id="loginForm">
+    <div class="field"><label for="loginEmail">Email</label><input id="loginEmail" type="email" required autocomplete="email"></div>
+    <div class="field"><label for="loginPass">Password</label><input id="loginPass" type="password" required autocomplete="current-password"></div>
+    <button class="primary full" type="submit">Login →</button>
+   </form>
+   <div class="switch">មិនទាន់មានគណនី? <span class="link" id="showRegister">Create Account</span></div>
+  </div>
+  <p class="notice">Demo Admin: <code>admin@darktool.local</code> / <code>admin123</code> (គណនីដំបូងក៏អាចក្លាយជា Admin បានដែរ)។ រក្សាទុកតែក្នុង Browser នេះប៉ុណ្ណោះ។</p>
+ </div>
+</section>
+<div id="app" class="app hidden">
+ <aside class="sidebar">
+  <div><div class="logo"><div class="logo-mark">D</div><span class="logo-text">DARKTOOL</span></div><div class="brand-sub">VIDEO AI WORKSPACE</div></div>
+  <div class="nav-label">WORKSPACE</div>
+  <button class="nav active" data-page="dashboard"><span>⌂</span><span class="nav-text">Dashboard</span></button>
+  <button class="nav" data-page="translate"><span>🌐</span><span class="nav-text">Video Translation</span></button>
+  <button class="nav" data-page="voice"><span>🗣</span><span class="nav-text">Khmer AI Voice / TTS</span></button>
+  <button class="nav" data-page="subtitle"><span>▤</span><span class="nav-text">Subtitle Studio</span></button>
+  <button class="nav" data-page="editor"><span>🎞</span><span class="nav-text">Video Editor</span></button>
+  <button class="nav" data-page="audio"><span>♫</span><span class="nav-text">Audio Studio</span></button>
+  <div class="nav-label">MORE</div>
+  <button class="nav" data-page="downloader"><span>⇩</span><span class="nav-text">Downloader</span></button>
+  <button class="nav" data-page="windows"><span>▣</span><span class="nav-text">Windows Tool</span></button>
+  <button class="nav" data-page="account"><span>◉</span><span class="nav-text">My Account</span></button>
+  <div id="adminNavGroup" class="hidden">
+   <div class="nav-label">ADMIN</div>
+   <button class="nav" data-page="admin"><span>🛡</span><span class="nav-text">Admin Panel</span></button>
+  </div>
+  <div class="side-bottom">⚡ <b>DarkTool Workspace</b><br>បកប្រែ • Subtitle • AI Voice • Edit<br><span class="muted" id="sideSupport">Support: @razachio</span></div>
+ </aside>
+ <main>
+  <div class="topbar">
+   <div><div class="eyebrow">DARKTOOL / WORKSPACE</div><h1 id="pageTitle">Dashboard</h1><div class="muted" style="font-size:13px">គ្រប់គ្រងការងារវីដេអូរបស់អ្នកនៅកន្លែងតែមួយ។</div></div>
+   <div class="user-chip"><div class="avatar" id="avatar">D</div><span class="user-email" id="userEmail">User</span><span class="badge" id="roleBadge">USER</span><button class="secondary sm" id="logoutBtn">Logout</button></div>
+  </div>
+  <div class="banner hidden" id="announcementBanner"><span id="announcementText"></span><button class="secondary sm" id="hideBannerBtn">បិទ</button></div>
+  <section class="page active" id="page-dashboard">
+   <div class="hero"><span class="badge" id="heroBadge">ALL-IN-ONE VIDEO WORKSPACE</span><h2 id="heroTitle">Make Every Video Speak Khmer.</h2><p id="heroDesc">បកប្រែវីដេអូពីភាសាបរទេសទៅជាភាសាខ្មែរ បង្កើត Subtitle កែសម្រួល Video និងសាកល្បង Voice tools ក្នុង Workspace តែមួយ។</p><button class="primary" data-go="translate">Start Translating →</button></div>
+   <div class="stats">
+    <div class="stat"><small>Registered Users</small><strong id="statUsers">0</strong></div>
+    <div class="stat"><small>Active Tools</small><strong id="statTools">7/7</strong></div>
+    <div class="stat"><small>Current Plan</small><strong id="statPlan">Demo</strong></div>
+    <div class="stat"><small>Audit Events</small><strong id="statLogs">0</strong></div>
+   </div>
+   <div class="section-head"><h2>Tools & Features</h2><span class="muted" style="font-size:12px">Choose a tool to begin</span></div>
+   <div class="tools-grid" id="toolsGrid"></div>
+  </section>
+  <section class="page" id="page-translate">
+   <div class="card"><h3>🌐 Translate Foreign Video to Khmer</h3><p class="muted">ជំហានដំបូង៖ ជ្រើសរើស Video ពីឧបករណ៍របស់អ្នក ដើម្បី Preview។</p><div class="drop">📁 Select a video file<br><input id="translateFile" type="file" accept="video/*"></div><video id="translatePreview" class="preview hidden" controls playsinline></video><div class="field"><label>Source Language</label><select id="sourceLang"><option>Auto Detect</option><option>English</option><option>Thai</option><option>Chinese</option><option>Korean</option><option>Japanese</option><option>Vietnamese</option></select></div><div class="field"><label>Target Language</label><input value="Khmer (ភាសាខ្មែរ)" disabled></div><button class="primary" id="prepareTranslate">Prepare Translation</button><p class="notice" id="translateMsg">ការបកប្រែ AI ពិតប្រាកដត្រូវការភ្ជាប់ Translation API និង Backend។</p></div>
+  </section>
+  <section class="page" id="page-voice">
+   <div class="workspace"><div class="card"><h3>🗣 Khmer AI Voice / Text to Speech</h3><div class="field"><label>Text to speak</label><textarea id="voiceText" rows="6" placeholder="សរសេរអត្ថបទភាសាខ្មែរនៅទីនេះ..."></textarea></div><div class="field"><label>Voice</label><select id="voiceSelect"><option value="">Default browser voice</option></select></div><div class="actions"><button class="primary" id="speakBtn">▶ Play Voice</button><button class="secondary" id="stopSpeak">■ Stop</button></div><p class="notice">ប្រើ Browser Text-to-Speech ប្រសិនបើឧបករណ៍មានសំឡេងដែលគាំទ្រ។</p></div><div class="card"><h3>Voice status</h3><div class="result" id="voiceStatus">Ready — សរសេរអត្ថបទ រួចចុច Play Voice។</div></div></div>
+  </section>
+  <section class="page" id="page-subtitle">
+   <div class="card"><h3>📝 Subtitle Studio — SRT Maker</h3><p class="muted">បង្កើត Subtitle ដោយដៃ ហើយទាញយកជា .srt។</p><div class="field"><label>Subtitle text</label><textarea id="subText" rows="5" placeholder="បញ្ចូលអត្ថបទ Subtitle..."></textarea></div><div class="two"><div class="field"><label>Start time (HH:MM:SS,mmm)</label><input id="subStart" value="00:00:00,000"></div><div class="field"><label>End time (HH:MM:SS,mmm)</label><input id="subEnd" value="00:00:04,000"></div></div><button class="primary" id="exportSrt">Download SRT</button><div class="section-head"><h3>Preview</h3></div><div class="result" id="srtPreview">1
+00:00:00,000 --&gt; 00:00:04,000
+Subtitle preview...</div></div>
+  </section>
+  <section class="page" id="page-editor">
+   <div class="workspace"><div class="card"><h3>🎞 Video Preview & Speed</h3><div class="drop">Choose video file<br><input id="editFile" type="file" accept="video/*"></div><video id="editPreview" class="preview hidden" controls playsinline></video></div><div class="card"><h3>⚡ Playback Speed</h3><div class="field"><label>Speed: <b id="speedLabel">1.0x</b></label><input id="speedRange" class="range" type="range" min=".25" max="2" step=".25" value="1"></div><div class="result" id="editStatus">ជ្រើសរើស Video ដើម្បី Preview និងសាកល្បងល្បឿន។</div><p class="notice">ការកែ Speed នៅទីនេះប៉ះពាល់តែ Playback ប៉ុណ្ណោះ។</p></div></div>
+  </section>
+  <section class="page" id="page-audio">
+   <div class="workspace"><div class="card"><h3>🎵 Audio Studio</h3><div class="drop">Choose audio file<br><input id="audioFile" type="file" accept="audio/*"></div><audio id="audioPreview" class="preview hidden" controls></audio><div class="result" id="audioStatus">មិនទាន់មាន Audio File ទេ។</div></div><div class="card"><h3>Audio tools</h3><p class="muted">Preview audio នៅក្នុង Browser។</p><span class="badge">LOCAL PREVIEW</span></div></div>
+  </section>
+  <section class="page" id="page-downloader">
+   <div class="card"><h3>📥 Video Downloader</h3><p class="muted">TikTok • Facebook • YouTube</p><div class="field"><label>Video URL</label><input id="videoUrl" type="url" placeholder="https://..."></div><button class="primary" id="checkUrl">Check URL</button><div class="result" id="urlResult" style="margin-top:13px">បញ្ចូល Link ដើម្បីពិនិត្យទម្រង់ URL។</div><p class="download-note">ប្រើតែមុខងារ Download ផ្លូវការ ឬមាតិកាដែលអ្នកមានសិទ្ធិប្រើ។</p></div>
+  </section>
+  <section class="page" id="page-windows">
+   <div class="card"><h3>💻 DarkTool for Windows</h3><span class="badge" id="winBadge">COMING SOON</span><p class="muted" style="line-height:1.7" id="winNote">Windows Desktop Tool មិនទាន់មាន Installer នៅក្នុង Demo នេះទេ។</p><button class="secondary" id="winBtn" disabled>Download for Windows — Not available yet</button></div>
+  </section>
+  <section class="page" id="page-account">
+   <div class="card"><h3>◉ My Account</h3><div class="field"><label>Name</label><input id="accountName" disabled></div><div class="field"><label>Email</label><input id="accountEmail" disabled></div><div class="field"><label>Role</label><input id="accountRole" disabled></div><div class="field"><label>Membership</label><input id="accountPlan" disabled></div><a id="accountSupportLink" href="https://t.me/razachio" target="_blank" rel="noopener noreferrer" class="link">Telegram Support: @razachio ↗</a></div>
+  </section>
+  <section class="page" id="page-admin">
+   <div class="stats">
+    <div class="stat"><small>Total Users</small><strong id="admUsersCount">0</strong></div>
+    <div class="stat"><small>Admins</small><strong id="admAdminsCount">0</strong></div>
+    <div class="stat"><small>Locked Accounts</small><strong id="admLockedCount">0</strong></div>
+    <div class="stat"><small>Maintenance</small><strong id="admMaintLabel">OFF</strong></div>
+   </div>
+   <div class="tabs">
+    <button class="tab active" data-tab="users">Users</button>
+    <button class="tab" data-tab="tools">Tools & Config</button>
+    <button class="tab" data-tab="logs">Audit Logs</button>
+    <button class="tab" data-tab="backup">Backup / Reset</button>
+   </div>
+   <div id="adminTab-users" class="card">
+    <div class="section-head"><h3>User Management</h3><span class="muted" style="font-size:12px">គ្រប់គ្រង Role, Plan, Lock និងគណនី</span></div>
+    <form id="adminCreateUserForm" class="two" style="margin-bottom:14px">
+     <input id="admNewName" type="text" placeholder="Full Name" required style="border:1px solid #2a3b56;border-radius:10px;background:#08111f;color:#fff;padding:10px">
+     <input id="admNewEmail" type="email" placeholder="Email" required style="border:1px solid #2a3b56;border-radius:10px;background:#08111f;color:#fff;padding:10px">
+     <input id="admNewPass" type="password" placeholder="Password (min 6)" minlength="6" required style="border:1px solid #2a3b56;border-radius:10px;background:#08111f;color:#fff;padding:10px">
+     <div style="display:flex;gap:8px">
+      <select id="admNewRole" style="flex:1;border:1px solid #2a3b56;border-radius:10px;background:#08111f;color:#fff;padding:10px"><option value="user">user</option><option value="admin">admin</option></select>
+      <button class="primary sm" type="submit">+ Add</button>
+     </div>
+    </form>
+    <div class="table-wrap"><table><thead><tr><th>Name</th><th>Email</th><th>Role</th><th>Plan</th><th>Status</th><th>Actions</th></tr></thead><tbody id="adminUsersBody"></tbody></table></div>
+   </div>
+   <div id="adminTab-tools" class="card hidden">
+    <h3>Feature Toggles & Workspace Settings</h3>
+    <div id="adminTogglesList"></div>
+    <div class="two">
+     <div class="field"><label>Hero Badge</label><input id="cfgHeroBadge"></div>
+     <div class="field"><label>Support Handle</label><input id="cfgSupport"></div>
+    </div>
+    <div class="field"><label>Hero Title</label><input id="cfgHeroTitle"></div>
+    <div class="field"><label>Hero Description</label><textarea id="cfgHeroDesc" rows="2"></textarea></div>
+    <div class="field"><label>Announcement Banner (ទុកទទេដើម្បីលាក់)</label><input id="cfgAnnouncement" placeholder="ឧ. Server maintenance tonight at 11PM..."></div>
+    <div class="toggle-row"><label><input type="checkbox" id="cfgMaintenance"> Maintenance Mode (រារាំង Non-Admin ពីការប្រើ Tools)</label></div>
+    <div class="toggle-row"><label><input type="checkbox" id="cfgWinReady"> Mark Windows Installer as Ready (Demo Label)</label></div>
+    <button class="primary" id="saveConfigBtn">Save Settings</button>
+   </div>
+   <div id="adminTab-logs" class="card hidden">
+    <div class="section-head"><h3>Audit Logs</h3><button class="danger sm" id="clearLogsBtn">Clear Logs</button></div>
+    <div class="logs" id="adminLogsList"></div>
+   </div>
+   <div id="adminTab-backup" class="card hidden">
+    <h3>Export / Import / Reset Demo Data</h3>
+    <div class="actions" style="margin-bottom:14px">
+     <button class="primary" id="exportJsonBtn">Export JSON</button>
+     <button class="secondary" id="importJsonBtn">Import JSON</button>
+     <button class="danger" id="resetDemoBtn">Factory Reset</button>
+    </div>
+    <textarea id="backupJsonArea" rows="10" style="width:100%;border:1px solid #2a3b56;border-radius:12px;background:#08111f;color:#dceaff;padding:12px;font-family:ui-monospace,monospace;font-size:12px"></textarea>
+   </div>
+  </section>
+  <footer><span>© 2026 DarkTool. All rights reserved.</span><span>Support <a id="footerSupportLink" href="https://t.me/razachio" target="_blank" rel="noopener noreferrer" style="color:var(--cyan)">@razachio</a> · Admin Demo</span></footer>
+ </main>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const KEYS={users:'darktool_demo_users',config:'darktool_demo_config',logs:'darktool_demo_logs',session:'darktool_demo_session'};
+const TOOL_DEFS=[
+ {key:'translate',icon:'🌐',title:'Video Translation',desc:'រៀបចំវីដេអូសម្រាប់ការបកប្រែទៅខ្មែរ។'},
+ {key:'voice',icon:'🗣️',title:'Khmer Voice & TTS',desc:'សាកល្បងអានអត្ថបទជាសំឡេងក្នុង Browser។'},
+ {key:'subtitle',icon:'📝',title:'Subtitle / SRT',desc:'សរសេរ Subtitle និង Export ជា SRT។'},
+ {key:'editor',icon:'🎞️',title:'Video Editor',desc:'មើល Video និងកែ Playback Speed។'},
+ {key:'audio',icon:'🎵',title:'Audio Studio',desc:'ជ្រើសរើស និងស្តាប់ឯកសារសំឡេង។'},
+ {key:'downloader',icon:'📥',title:'Video Downloader',desc:'ភ្ជាប់ទៅសេវាផ្លូវការដែលអនុញ្ញាត។'},
+ {key:'windows',icon:'💻',title:'Windows Tool',desc:'ពិនិត្យស្ថានភាព Installer សម្រាប់ Windows។'}
+];
+const DEFAULT_CONFIG={
+ heroBadge:'ALL-IN-ONE VIDEO WORKSPACE',
+ heroTitle:'Make Every Video Speak Khmer.',
+ heroDesc:'បកប្រែវីដេអូពីភាសាបរទេសទៅជាភាសាខ្មែរ បង្កើត Subtitle កែសម្រួល Video និងសាកល្បង Voice tools ក្នុង Workspace តែមួយ។',
+ support:'@razachio',
+ announcement:'',
+ maintenance:false,
+ winReady:false,
+ tools:{translate:true,voice:true,subtitle:true,editor:true,audio:true,downloader:true,windows:true}
+};
+let currentUser=null;
+
+function getUsers(){return JSON.parse(localStorage.getItem(KEYS.users)||'{}')}
+function saveUsers(u){localStorage.setItem(KEYS.users,JSON.stringify(u))}
+function getConfig(){const raw=JSON.parse(localStorage.getItem(KEYS.config)||'{}');return{...DEFAULT_CONFIG,...raw,tools:{...DEFAULT_CONFIG.tools,...(raw.tools||{})}}}
+function saveConfig(c){localStorage.setItem(KEYS.config,JSON.stringify(c))}
+function getLogs(){return JSON.parse(localStorage.getItem(KEYS.logs)||'[]')}
+function addLog(action,detail){const logs=getLogs();logs.unshift({time:new Date().toLocaleString(),actor:currentUser?currentUser.email:'guest',action,detail});localStorage.setItem(KEYS.logs,JSON.stringify(logs.slice(0,120)))}
+
+function seedAdmin(){
+ const users=getUsers();
+ if(!users['admin@darktool.local']){
+  users['admin@darktool.local']={name:'DarkTool Admin',email:'admin@darktool.local',password:'admin123',role:'admin',plan:'Lifetime',locked:false};
+  saveUsers(users);
+ }
+ if(!localStorage.getItem(KEYS.config))saveConfig(DEFAULT_CONFIG);
+}
+seedAdmin();
+
+function showPanel(which){$('registerPanel').classList.toggle('hidden',which!=='register');$('loginPanel').classList.toggle('hidden',which!=='login')}
+$('showLogin').onclick=()=>showPanel('login');$('showRegister').onclick=()=>showPanel('register');
+
+function applyConfigUI(){
+ const cfg=getConfig();
+ $('heroBadge').textContent=cfg.heroBadge;
+ $('heroTitle').textContent=cfg.heroTitle;
+ $('heroDesc').textContent=cfg.heroDesc;
+ const handle=(cfg.support||'@razachio').replace(/^@/,'');
+ $('sideSupport').textContent='Support: @'+handle;
+ $('accountSupportLink').textContent='Telegram Support: @'+handle+' ↗';
+ $('accountSupportLink').href='https://t.me/'+encodeURIComponent(handle);
+ $('footerSupportLink').textContent='@'+handle;
+ $('footerSupportLink').href='https://t.me/'+encodeURIComponent(handle);
+ $('winBadge').textContent=cfg.winReady?'READY (DEMO)':'COMING SOON';
+ $('winBtn').disabled=!cfg.winReady;
+ $('winBtn').textContent=cfg.winReady?'Download for Windows (Demo Ready)':'Download for Windows — Not available yet';
+ const banner=$('announcementBanner');
+ if(cfg.announcement&&cfg.announcement.trim()){$('announcementText').textContent='📢 '+cfg.announcement.trim();banner.classList.remove('hidden')}else{banner.classList.add('hidden')}
+ renderToolsGrid();
+ updateStats();
+}
+
+function renderToolsGrid(){
+ const cfg=getConfig(),isAdmin=currentUser&&currentUser.role==='admin';
+ const grid=$('toolsGrid');grid.innerHTML='';
+ TOOL_DEFS.forEach(t=>{
+  const enabled=cfg.tools[t.key]!==false;
+  const blocked=!isAdmin&&(!enabled||cfg.maintenance);
+  const el=document.createElement('div');
+  el.className='tool-card'+(blocked?' locked':'');
+  el.innerHTML=`<div class="tool-icon">${t.icon}</div><h3>${t.title} ${!enabled?'<span class="badge red">OFF</span>':''}</h3><p>${blocked?(cfg.maintenance?'Maintenance mode active.':'Disabled by Admin.'):t.desc}</p>`;
+  el.onclick=()=>{
+   if(blocked){alert(cfg.maintenance?'ប្រព័ន្ធកំពុង Maintenance។':'Tool នេះត្រូវបាន Admin បិទជាបណ្តោះអាសន្ន។');return}
+   go(t.key);
+  };
+  grid.appendChild(el);
+ });
+}
+
+function updateStats(){
+ const users=Object.values(getUsers()),cfg=getConfig(),logs=getLogs();
+ const activeCount=Object.values(cfg.tools).filter(Boolean).length;
+ $('statUsers').textContent=String(users.length);
+ $('statTools').textContent=activeCount+'/'+TOOL_DEFS.length;
+ $('statPlan').textContent=(currentUser&&currentUser.plan)||'Demo';
+ $('statLogs').textContent=String(logs.length);
+}
+
+function showApp(user){
+ currentUser=user;
+ localStorage.setItem(KEYS.session,user.email);
+ $('authScreen').classList.add('hidden');
+ $('app').classList.remove('hidden');
+ $('userEmail').textContent=user.email;
+ $('avatar').textContent=(user.name||'D').trim().charAt(0).toUpperCase();
+ const isAdmin=user.role==='admin';
+ $('roleBadge').textContent=isAdmin?'ADMIN':'USER';
+ $('roleBadge').className='badge'+(isAdmin?' admin':'');
+ $('adminNavGroup').classList.toggle('hidden',!isAdmin);
+ $('accountName').value=user.name||'';
+ $('accountEmail').value=user.email||'';
+ $('accountRole').value=user.role||'user';
+ $('accountPlan').value=user.plan||'Demo';
+ applyConfigUI();
+ if(isAdmin)renderAdmin();
+}
+
+$('registerForm').addEventListener('submit',e=>{
+ e.preventDefault();
+ const name=$('regName').value.trim(),email=$('regEmail').value.trim().toLowerCase(),pass=$('regPass').value;
+ if(!name||!email||pass.length<6){alert('សូមបំពេញព័ត៌មានឲ្យបានត្រឹមត្រូវ។');return}
+ const users=getUsers();
+ if(users[email]){alert('Email នេះមានគណនីរួចហើយ។');showPanel('login');$('loginEmail').value=email;return}
+ const role=Object.keys(users).length===0?'admin':'user';
+ users[email]={name,email,password:pass,role,plan:role==='admin'?'Lifetime':'Demo',locked:false};
+ saveUsers(users);
+ currentUser=users[email];
+ addLog('REGISTER','Created account ('+role+')');
+ alert('បង្កើតគណនីបានជោគជ័យ!');
+ showApp(users[email]);
+});
+
+$('loginForm').addEventListener('submit',e=>{
+ e.preventDefault();
+ const email=$('loginEmail').value.trim().toLowerCase(),pass=$('loginPass').value;
+ const users=getUsers(),user=users[email];
+ if(!user||user.password!==pass){alert('Email ឬ Password មិនត្រឹមត្រូវទេ។');return}
+ if(user.locked){alert('គណនីនេះត្រូវបាន Admin Lock។');return}
+ currentUser=user;
+ addLog('LOGIN','Signed in');
+ showApp(user);
+});
+
+$('logoutBtn').onclick=()=>{
+ addLog('LOGOUT','Signed out');
+ localStorage.removeItem(KEYS.session);
+ currentUser=null;
+ $('app').classList.add('hidden');
+ $('authScreen').classList.remove('hidden');
+ showPanel('login');
+};
+
+$('hideBannerBtn').onclick=()=>$('announcementBanner').classList.add('hidden');
+
+function go(page){
+ if(page==='admin'&&(!currentUser||currentUser.role!=='admin')){alert('សម្រាប់ Admin ប៉ុណ្ណោះ។');return}
+ const cfg=getConfig(),isAdmin=currentUser&&currentUser.role==='admin';
+ if(TOOL_DEFS.some(t=>t.key===page)&&!isAdmin&&(cfg.maintenance||cfg.tools[page]===false)){
+  alert('Page នេះត្រូវបានបិទជាបណ្តោះអាសន្ន។');return;
+ }
+ document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+ $('page-'+page).classList.add('active');
+ document.querySelectorAll('.nav').forEach(n=>n.classList.toggle('active',n.dataset.page===page));
+ const labels={dashboard:'Dashboard',translate:'Video Translation',voice:'Khmer AI Voice / TTS',subtitle:'Subtitle Studio',editor:'Video Editor',audio:'Audio Studio',downloader:'Downloader',windows:'Windows Tool',account:'My Account',admin:'Admin Panel'};
+ $('pageTitle').textContent=labels[page]||'DarkTool';
+ if(page==='admin')renderAdmin();
+ window.scrollTo({top:0,behavior:'smooth'});
+}
+document.querySelectorAll('.nav').forEach(b=>b.addEventListener('click',()=>go(b.dataset.page)));
+document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>go(b.dataset.go)));
+
+function loadMedia(input,player,status){
+ input.addEventListener('change',()=>{
+  const file=input.files&&input.files[0];if(!file)return;
+  if(player._url)URL.revokeObjectURL(player._url);
+  const url=URL.createObjectURL(file);
+  player._url=url;player.src=url;player.classList.remove('hidden');
+  if(status)status.textContent='Loaded: '+file.name;
+ });
+}
+loadMedia($('translateFile'),$('translatePreview'),$('translateMsg'));
+loadMedia($('editFile'),$('editPreview'),$('editStatus'));
+loadMedia($('audioFile'),$('audioPreview'),$('audioStatus'));
+$('prepareTranslate').onclick=()=>{$('translateMsg').textContent='Video ត្រូវបានជ្រើសរើសរួច។ ដើម្បីបកប្រែពិតប្រាកដ ត្រូវភ្ជាប់ Speech-to-Text + Translation API។'};
+$('speedRange').oninput=e=>{const v=Number(e.target.value);$('speedLabel').textContent=v.toFixed(2).replace(/0$/,'')+'x';$('editPreview').playbackRate=v};
+
+function refreshVoices(){if(!('speechSynthesis'in window))return;const sel=$('voiceSelect'),selected=sel.value;sel.innerHTML='<option value="">Default browser voice</option>';speechSynthesis.getVoices().forEach((v,i)=>{const o=document.createElement('option');o.value=String(i);o.textContent=v.name+' ('+v.lang+')';sel.appendChild(o)});sel.value=selected}
+if('speechSynthesis'in window){refreshVoices();speechSynthesis.onvoiceschanged=refreshVoices}
+$('speakBtn').onclick=()=>{const text=$('voiceText').value.trim();if(!text){alert('សូមសរសេរអត្ថបទជាមុនសិន។');return}if(!('speechSynthesis'in window)){$('voiceStatus').textContent='Browser នេះមិនគាំទ្រ Text-to-Speech ទេ។';return}speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);const voices=speechSynthesis.getVoices(),idx=$('voiceSelect').value;if(idx!==''&&voices[Number(idx)])u.voice=voices[Number(idx)];u.onstart=()=>$('voiceStatus').textContent='កំពុងអានអត្ថបទ...';u.onend=()=>$('voiceStatus').textContent='Finished.';u.onerror=()=>$('voiceStatus').textContent='មិនអាចបង្កើតសំឡេងបានទេ។';speechSynthesis.speak(u)};
+$('stopSpeak').onclick=()=>{if('speechSynthesis'in window)speechSynthesis.cancel();$('voiceStatus').textContent='Stopped.'};
+
+function updateSrt(){const t=$('subText').value||'Subtitle preview...',s=$('subStart').value.trim(),e=$('subEnd').value.trim();$('srtPreview').textContent='1\n'+s+' --> '+e+'\n'+t}
+['subText','subStart','subEnd'].forEach(id=>$(id).addEventListener('input',updateSrt));
+$('exportSrt').onclick=()=>{const text=$('subText').value.trim();if(!text){alert('សូមបញ្ចូល Subtitle ជាមុនសិន។');return}const s=$('subStart').value.trim(),e=$('subEnd').value.trim();if(!/^\d{2}:\d{2}:\d{2},\d{3}$/.test(s)||!/^\d{2}:\d{2}:\d{2},\d{3}$/.test(e)){alert('Time format ត្រូវជា HH:MM:SS,mmm');return}const blob=new Blob(['1\r\n'+s+' --> '+e+'\r\n'+text+'\r\n'],{type:'text/plain;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='darktool-subtitles.srt';document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(url)};
+
+$('checkUrl').onclick=()=>{const value=$('videoUrl').value.trim();if(!value){$('urlResult').textContent='សូមបញ្ចូល Link ជាមុនសិន។';return}try{const u=new URL(value);if(!['http:','https:'].includes(u.protocol))throw Error();const h=u.hostname.toLowerCase();const name=h.includes('tiktok')?'TikTok':h.includes('facebook')||h.includes('fb.watch')?'Facebook':h.includes('youtube')||h.includes('youtu.be')?'YouTube':'Unknown site';$('urlResult').textContent='Valid URL format. Detected: '+name+'.\nDemo mode: មិនទាន់ទាញយកឯកសារទេ។'}catch(e){$('urlResult').textContent='URL មិនត្រឹមត្រូវទេ។ សូមបញ្ចូល Link ដែលចាប់ផ្តើមដោយ https://'}};
+
+// Admin Panel
+document.querySelectorAll('.tab').forEach(tab=>tab.addEventListener('click',()=>{
+ document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('active',t===tab));
+ ['users','tools','logs','backup'].forEach(k=>$('adminTab-'+k).classList.toggle('hidden',k!==tab.dataset.tab));
+}));
+
+function renderAdmin(){
+ const users=Object.values(getUsers()),cfg=getConfig(),logs=getLogs();
+ $('admUsersCount').textContent=String(users.length);
+ $('admAdminsCount').textContent=String(users.filter(u=>u.role==='admin').length);
+ $('admLockedCount').textContent=String(users.filter(u=>u.locked).length);
+ $('admMaintLabel').textContent=cfg.maintenance?'ON':'OFF';
+
+ const tbody=$('adminUsersBody');tbody.innerHTML='';
+ users.forEach(u=>{
+  const tr=document.createElement('tr');
+  tr.innerHTML=`<td>${escapeHtml(u.name)}</td><td>${escapeHtml(u.email)}</td><td><span class="badge ${u.role==='admin'?'admin':''}">${u.role}</span></td><td>${escapeHtml(u.plan||'Demo')}</td><td>${u.locked?'<span class="badge red">Locked</span>':'<span class="badge">Active</span>'}</td><td style="display:flex;gap:6px;flex-wrap:wrap"></td>`;
+  const actions=tr.lastElementChild;
+  const roleBtn=btn(u.role==='admin'?'Demote':'Make Admin','secondary sm',()=>{
+   const map=getUsers();map[u.email].role=u.role==='admin'?'user':'admin';saveUsers(map);
+   addLog('ROLE_CHANGE',u.email+' -> '+map[u.email].role);renderAdmin();
+   if(currentUser.email===u.email)showApp(map[u.email]);
+  });
+  const planBtn=btn('Cycle Plan','secondary sm',()=>{
+   const order=['Demo','Pro','Lifetime'],map=getUsers();
+   const next=order[(order.indexOf(u.plan||'Demo')+1)%order.length];
+   map[u.email].plan=next;saveUsers(map);addLog('PLAN_CHANGE',u.email+' -> '+next);renderAdmin();
+  });
+  const lockBtn=btn(u.locked?'Unlock':'Lock','warn sm',()=>{
+   const map=getUsers();map[u.email].locked=!u.locked;saveUsers(map);
+   addLog('LOCK_TOGGLE',u.email+' locked='+map[u.email].locked);renderAdmin();
+  });
+  const delBtn=btn('Delete','danger sm',()=>{
+   if(u.email===currentUser.email){alert('មិនអាចលុបគណនីខ្លួនឯងពេលកំពុង Login បានទេ។');return}
+   const map=getUsers();delete map[u.email];saveUsers(map);
+   addLog('USER_DELETE',u.email);renderAdmin();
+  });
+  actions.append(roleBtn,planBtn,lockBtn,delBtn);
+  tbody.appendChild(tr);
+ });
+
+ const tList=$('adminTogglesList');tList.innerHTML='';
+ TOOL_DEFS.forEach(t=>{
+  const row=document.createElement('div');row.className='toggle-row';
+  const cb=document.createElement('input');cb.type='checkbox';cb.checked=cfg.tools[t.key]!==false;
+  cb.onchange=()=>{const c=getConfig();c.tools[t.key]=cb.checked;saveConfig(c);addLog('TOOL_TOGGLE',t.key+'='+cb.checked);applyConfigUI()};
+  row.innerHTML=`<span>${t.icon} <b>${t.title}</b></span>`;row.appendChild(cb);tList.appendChild(row);
+ });
+
+ $('cfgHeroBadge').value=cfg.heroBadge;
+ $('cfgHeroTitle').value=cfg.heroTitle;
+ $('cfgHeroDesc').value=cfg.heroDesc;
+ $('cfgSupport').value=cfg.support;
+ $('cfgAnnouncement').value=cfg.announcement||'';
+ $('cfgMaintenance').checked=!!cfg.maintenance;
+ $('cfgWinReady').checked=!!cfg.winReady;
+
+ const logBox=$('adminLogsList');logBox.innerHTML='';
+ logs.forEach(l=>{
+  const d=document.createElement('div');d.className='log-item';
+  d.innerHTML=`<span><b>${escapeHtml(l.action)}</b> · ${escapeHtml(l.actor)} — ${escapeHtml(l.detail)}</span><span class="muted">${escapeHtml(l.time)}</span>`;
+  logBox.appendChild(d);
+ });
+
+ $('backupJsonArea').value=JSON.stringify({users:getUsers(),config:getConfig(),logs:getLogs()},null,2);
+}
+
+function btn(label,cls,onClick){const b=document.createElement('button');b.className=cls;b.textContent=label;b.onclick=onClick;return b}
+function escapeHtml(s){return String(s||'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]))}
+
+$('adminCreateUserForm').addEventListener('submit',e=>{
+ e.preventDefault();
+ const name=$('admNewName').value.trim(),email=$('admNewEmail').value.trim().toLowerCase(),pass=$('admNewPass').value,role=$('admNewRole').value;
+ const users=getUsers();
+ if(users[email]){alert('Email នេះមានរួចហើយ។');return}
+ users[email]={name,email,password:pass,role,plan:role==='admin'?'Lifetime':'Demo',locked:false};
+ saveUsers(users);addLog('ADMIN_CREATE_USER',email+' ('+role+')');e.target.reset();renderAdmin();updateStats();
+});
+
+$('saveConfigBtn').onclick=()=>{
+ const c=getConfig();
+ c.heroBadge=$('cfgHeroBadge').value.trim()||DEFAULT_CONFIG.heroBadge;
+ c.heroTitle=$('cfgHeroTitle').value.trim()||DEFAULT_CONFIG.heroTitle;
+ c.heroDesc=$('cfgHeroDesc').value.trim()||DEFAULT_CONFIG.heroDesc;
+ c.support=$('cfgSupport').value.trim()||DEFAULT_CONFIG.support;
+ c.announcement=$('cfgAnnouncement').value;
+ c.maintenance=$('cfgMaintenance').checked;
+ c.winReady=$('cfgWinReady').checked;
+ saveConfig(c);addLog('CONFIG_SAVE','Updated workspace config');applyConfigUI();renderAdmin();alert('រក្សាទុក Settings រួចរាល់។');
+};
+
+$('clearLogsBtn').onclick=()=>{localStorage.setItem(KEYS.logs,'[]');renderAdmin();updateStats()};
+$('exportJsonBtn').onclick=()=>{const data=JSON.stringify({users:getUsers(),config:getConfig(),logs:getLogs()},null,2);$('backupJsonArea').value=data;const blob=new Blob([data],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='darktool-backup.json';document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(url);addLog('BACKUP_EXPORT','Exported JSON')};
+$('importJsonBtn').onclick=()=>{try{const p=JSON.parse($('backupJsonArea').value);if(p.users)saveUsers(p.users);if(p.config)saveConfig({...DEFAULT_CONFIG,...p.config});if(Array.isArray(p.logs))localStorage.setItem(KEYS.logs,JSON.stringify(p.logs));addLog('BACKUP_IMPORT','Imported JSON');applyConfigUI();renderAdmin();alert('Import បានជោគជ័យ។')}catch(e){alert('JSON មិនត្រឹមត្រូវទេ។')}};
+$('resetDemoBtn').onclick=()=>{if(!confirm('Reset ទិន្នន័យ Demo ទាំងអស់មែនទេ?'))return;[KEYS.users,KEYS.config,KEYS.logs,KEYS.session].forEach(k=>localStorage.removeItem(k));seedAdmin();location.reload()};
+
+const savedEmail=localStorage.getItem(KEYS.session);
+const initialUsers=getUsers();
+if(savedEmail&&initialUsers[savedEmail]&&!initialUsers[savedEmail].locked){showApp(initialUsers[savedEmail])}else{showPanel('register')}
+</script>
+</body>
+</html>
